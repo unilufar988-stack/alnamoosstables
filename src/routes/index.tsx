@@ -3,19 +3,17 @@ import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import logoAsset from "@/assets/al-namoos-logo.png.asset.json";
 import heroAsset from "@/assets/hero.jpg.asset.json";
-import coastalAsset from "@/assets/coastal.jpg.asset.json";
-import farmOasisAsset from "@/assets/farmoasis.jpg.asset.json";
-import familyExpAsset from "@/assets/familyexp.jpg.asset.json";
-import swimmingAsset from "@/assets/swimming.jpg.asset.json";
-import trekkingAsset from "@/assets/trekking.jpg.asset.json";
-import vipAsset from "@/assets/vip.jpg.asset.json";
-import combinedAsset from "@/assets/combined.jpg.asset.json";
-import combinedFarmRiderAsset from "@/assets/combined-farm-rider.png.asset.json";
+const IMG = {
+  palmHeritage: "/images/experiences/palm-heritage.jpg",
+  coastal: "/images/experiences/coastal-ride.jpg",
+  seaDip: "/images/experiences/sea-dip.jpg",
+  photoshootPortrait: "/images/experiences/photoshoot-portrait.jpg",
+};
 import qrAsset from "@/assets/location-map-qr.png.asset.json";
 
 const SITE_TITLE = "Al Namoos Stables | Horse Riding in Qidfa, Fujairah";
 const SITE_DESC =
-  "Guided horse experiences on Fujairah's east coast — coastal rides, farm & oasis rides, family experiences, horse swimming, mountain trekking and a VIP heritage sunset with Emirati dinner.";
+  "Guided horse experiences on Fujairah's east coast — the Qidfa Palm & Heritage Ride, coastal rides, a shallow sea dip on horseback and golden hour photoshoots.";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -42,12 +40,12 @@ const copy = {
     heroBadge: "Qidfa, Fujairah · UAE East Coast",
     heroTitle: "Ride · Explore · Be Inspired",
     heroText:
-      "Guided horse experiences across Fujairah's raw terrain — from the shoreline of Qidfa to its green farms and the Hajar mountain trails above.",
+      "Guided horse experiences in Qidfa, Fujairah — from peaceful palm groves and historic stone walls to the open shoreline of the Gulf of Oman.",
     introKicker: "The Stables",
     introTitle: "A working stable at the heart of Qidfa.",
     introBody:
-      "Al Namoos keeps a small herd of Arabian horses on Fujairah's quiet east coast, where the Hajar mountains fold down to the sea. Every experience is guided, unhurried and matched to your pace — small groups, patient horses, and guides who know every trail by name.",
-    introStats: ["7 experiences", "All levels", "Fully guided"],
+      "Al Namoos keeps a small herd of horses on Fujairah's quiet east coast, between the palm groves and the sea. Every experience is guided, unhurried and matched to your pace — small groups, patient horses, and guides who know every trail by name.",
+    introStats: ["4 experiences", "All levels", "Fully guided"],
     toursTitle: "Our experiences",
     toursSub: "All guided · all levels",
     highlightsLabel: "Tour highlights",
@@ -77,13 +75,10 @@ const copy = {
     expPlaceholder: "Select experience",
     slotPlaceholder: "Select time slot",
     bookingExperiences: [
+      "Qidfa Palm & Heritage Ride (1 hour)",
       "Coastal Ride (1 hour)",
-      "Farm & Oasis Ride (1 hour)",
-      "Family Horse Experience (1 - 1.5 hours)",
-      "Horse Swimming Experience (1.5 hours)",
-      "Horse Riding & Trekking Tour (2 hours)",
-      "Full Combined Tour - Coast, Farm & Nature (2 hours)",
-      "VIP Heritage, Sunset & Emirati Dinner (3.5 - 4 hours)",
+      "Coastal Ride & Shallow Sea Dip (1.5 hours)",
+      "Golden Hour & Heritage Photoshoot (2.5 hours)",
     ],
     timeSlots: [
       "07:00 AM - 08:00 AM (Early Morning Serenity)",
@@ -114,12 +109,10 @@ const copy = {
     cancellationTerms: [
       "Morning activities scheduled between 7:00 AM and 10:30 AM must be cancelled no later than 8:30 PM on the day prior to the activity date.",
       "Afternoon activities scheduled between 4:30 PM and 6:30 PM must be cancelled no later than 8:30 PM on the day prior to the activity date.",
-      "VIP Heritage, Sunset & Emirati Dinner must be cancelled at least 24 hours prior to the tour.",
       "Any cancellation received outside the specified cancellation periods, as well as no-shows, will be subject to a 100% cancellation fee, equivalent to the full activity charge.",
     ],
     terms: [
       "Horse allocation: One horse per participant for all individual riding experiences.",
-      "Please note: Arabian-breed horses are not included in the riding horse allocation and will not be assigned to guests.",
       "Age requirements: Riding experiences by the sea and in nature are available for guests aged 7 years and above. Children aged 4–11 may take part in supervised arena riding.",
       "Weight limit: Maximum 90 kg per rider, including riding equipment.",
       "Safety: All experiences include supervision by a professional instructor, a safety briefing and a protective helmet.",
@@ -128,76 +121,58 @@ const copy = {
       "Children: Horses are selected according to the child's age, size and riding experience.",
       "Interaction with horses: All interaction must follow the instructions of the professional team.",
       "Parental supervision: A parent or legal guardian must be present during children's activities.",
-      "Weather & sea conditions: All programmes, routes and horse swimming experiences depend on suitable weather, wave and tide conditions. For the safety of guests and horses, the guide may adjust the programme.",
+      "Weather & sea conditions: All programmes, routes and sea experiences depend on suitable weather, wave and tide conditions. For the safety of guests and horses, the guide may adjust the programme.",
       "Minimum booking: 2 guests.",
     ],
     tours: [
       {
-        image: coastalAsset.url,
-        tag: "Coast",
+        images: [IMG.palmHeritage],
+        tag: "HERITAGE & NATURE",
+        title: "Qidfa Palm & Heritage Ride",
+        subtitle: "Palm groves and historic stone walls",
+        duration: "1 hour",
+        intro:
+          "Ride through peaceful palm-grove pathways—listening to the rhythmic sound of hooves on the earth—and pass by historic stone castle walls and local heritage landmarks, with optional photo stops along the way.",
+        highlights: [
+          "Horse ride through palm-grove pathways",
+          "Historic stone castle walls and heritage landmarks",
+          "Optional photo stops along the way",
+          "Horse and necessary riding equipment",
+          "Professional instructor",
+          "Safety briefing and protective helmet",
+          "Bottled water",
+        ],
+        key: ["1 horse per guest", "Minimum booking — 2 guests"],
+      },
+      {
+        images: [IMG.coastal],
+        tag: "RELAXING",
         title: "Coastal Ride",
-        subtitle: "A peaceful horse ride along the coast",
+        subtitle: "Along the open shoreline of Qidfa",
         duration: "1 hour",
         intro:
-          "Enjoy a scenic horseback ride along the coastline of Qidfa, where the sea breeze and the sound of the waves accompany you throughout the journey. A relaxed pace lets you appreciate Fujairah's natural beauty and create unforgettable moments by the sea.",
+          "A scenic, relaxing ride along the open sandy shoreline of Qidfa, suitable for beginners and experienced riders alike.",
         highlights: [
-          "Horse ride along the coastline",
+          "Horse ride along the sandy shoreline",
+          "Suitable for beginners and experienced riders",
           "Horse and necessary riding equipment",
           "Professional instructor",
           "Safety briefing and protective helmet",
-          "Full assistance throughout the ride",
           "Bottled water and photo opportunities",
         ],
         key: ["1 horse per guest", "Minimum booking — 2 guests"],
       },
       {
-        image: farmOasisAsset.url,
-        tag: "Farm & Oasis",
-        title: "Farm & Oasis Ride",
-        subtitle: "A journey through the greenery of Fujairah",
-        duration: "1 hour",
-        intro:
-          "Discover another side of Fujairah with a peaceful horseback ride through the farm. Surrounded by greenery, date palms and natural landscapes, enjoy the tranquil atmosphere and experience the rural beauty of the region.",
-        highlights: [
-          "Horse ride through the farm and green oasis",
-          "Horse and necessary riding equipment",
-          "Professional instructor",
-          "Safety briefing and protective helmet",
-          "Full assistance throughout the ride",
-          "Bottled water and photo opportunities",
-        ],
-        key: ["1 horse per guest", "Minimum booking — 2 guests"],
-      },
-      {
-        image: familyExpAsset.url,
-        tag: "Family",
-        title: "Family Horse Experience",
-        subtitle: "A special introduction to the world of horses",
-        duration: "1–1.5 hours",
-        intro:
-          "A memorable family experience designed to introduce children and parents to the world of horses. Learn about their character and behaviour, discover the basics of horse care and enjoy quality time together in a calm and friendly environment.",
-        highlights: [
-          "Introduction to the horses",
-          "Supervised interaction with the horses",
-          "Introduction to basic horse care",
-          "Child's riding experience in the arena under instructor supervision",
-          "Safety briefing and protective helmet",
-          "Photo opportunities",
-          "Additional child upon prior request",
-        ],
-        key: ["Family: 2 adults + 1 child"],
-      },
-      {
-        image: swimmingAsset.url,
-        tag: "Sea",
-        title: "Horse Swimming Experience",
-        subtitle: "A horse ride meets the sea",
+        images: [IMG.seaDip],
+        tag: "SIGNATURE",
+        title: "Coastal Ride & Shallow Sea Dip",
+        subtitle: "An ocean wade on horseback",
         duration: "1.5 hours",
         intro:
-          "Continue your coastal ride and experience something truly special — entering the sea together with your horse. The ride along the shore gradually transitions into a refreshing sea experience with the horses, always under the professional supervision of our team.",
+          "Ride along the Qidfa coastline and step into the shallow, crystal-clear waters of the Gulf of Oman for an unforgettable ocean wade on horseback.",
         highlights: [
-          "Horse ride along the coastline",
-          "Sea swimming experience with the horses",
+          "Horse ride along the Qidfa coastline",
+          "Shallow-water wade on horseback",
           "Horse and necessary riding equipment",
           "Professional instructor",
           "Safety briefing and protective helmet",
@@ -212,66 +187,23 @@ const copy = {
         ],
       },
       {
-        image: trekkingAsset.url,
-        tag: "Mountains",
-        title: "Horse Riding & Trekking Tour",
-        subtitle: "From horseback to the Hajar mountains",
-        duration: "2 hours",
+        images: [IMG.photoshootPortrait, IMG.seaDip],
+        tag: "PHOTOSHOOT",
+        title: "Golden Hour & Heritage Photoshoot",
+        subtitle: "A private session at sunrise or sunset",
+        duration: "2.5 hours",
         intro:
-          "Combine horseback riding with a scenic trek through Fujairah's mountain landscapes. The experience begins with a horseback ride before continuing on foot alongside your horse towards a picturesque mountain viewpoint — the landscape from a completely different perspective.",
+          "An extended private outdoor photo session with our horses against dramatic historic stone walls, palm groves, and in the shallow shoreline waters at sunrise or sunset—allowing plenty of time for multiple scenic backdrops.",
         highlights: [
-          "Scenic horseback ride",
-          "Mountain route",
-          "Walking trek alongside the horse",
-          "Horse and necessary riding equipment",
-          "Professional instructor",
+          "Private outdoor photo session with our horses",
+          "Historic stone walls and palm-grove backdrops",
+          "Shallow shoreline waters at sunrise or sunset",
+          "Professional guide and horse handler",
           "Safety briefing and protective helmet",
-          "Bottled water and photo opportunities",
-        ],
-        key: ["1 horse per guest", "Minimum booking — 2 guests"],
-      },
-      {
-        image: combinedAsset.url,
-        tag: "Combined",
-        title: "Full Combined Tour",
-        subtitle: "Coast • Farm • Nature",
-        duration: "2 hours",
-        intro:
-          "Discover several sides of Fujairah in one immersive experience. This diverse horseback journey combines the beauty of the coastline with the peaceful atmosphere of a working farm and green oasis, offering a varied adventure across different natural landscapes.",
-        highlights: [
-          "Guided horseback riding experience",
-          "Coastal horseback ride",
-          "Farm and green oasis experience",
-          "Horse and necessary riding equipment",
-          "Professional instructor",
-          "Safety briefing and protective helmet",
-          "Bottled water and photo opportunities",
-        ],
-        key: ["1 horse per guest", "Minimum booking — 2 guests"],
-      },
-      {
-        image: vipAsset.url,
-        tag: "VIP",
-        title: "VIP Heritage, Sunset & Emirati Dinner",
-        subtitle: "An exclusive evening in Fujairah",
-        duration: "3.5–4 hours",
-        intro:
-          "Experience the atmosphere of Fujairah at sunset with an exclusive journey combining nature, culture and traditional Emirati hospitality. A premium horseback ride along the coastline at sunset, a unique sea experience with the horses, followed by authentic hospitality and dinner in a private VIP Majlis.",
-        highlights: [
-          "Private transfer from selected hotels in Dibba, Khorfakkan and Fujairah",
-          "Sunset horseback ride along the coastline",
-          "Sea swimming experience with the horses in the Arabian Sea",
-          "Traditional Emirati hospitality in the VIP Majlis",
-          "Freshly prepared hibiscus drink, Arabic coffee and dates",
-          "Authentic Emirati dinner",
-          "Professional guide and instructor",
-          "Horse and riding equipment, including protective helmet",
-          "Photo and video assistance from our team",
-          "Bottled drinking water",
+          "Bottled water",
         ],
         key: [
-          "1 horse per guest",
-          "Minimum booking — 2 guests",
+          "Private session",
           "Clothing may get wet — bring a change of clothes and a towel",
         ],
       },
@@ -279,7 +211,7 @@ const copy = {
     info: [
       {
         title: "Where",
-        body: "Qidfa, Fujairah — on the east coast of the UAE, between the mountains and the sea.",
+        body: "Qidfa, Fujairah — on the east coast of the UAE, by the Gulf of Oman.",
       },
       {
         title: "When",
@@ -299,12 +231,12 @@ const copy = {
     heroBadge: "Кидфа, Фуджейра · Восточное побережье ОАЭ",
     heroTitle: "Кататься · Открывать · Вдохновляться",
     heroText:
-      "Конные программы с гидом по природе Фуджейры — от побережья Кидфы до зелёных ферм и горных троп Хаджара.",
+      "Конные программы с гидом в Кидфе, Фуджейра — от тихих пальмовых рощ и старинных каменных стен до открытого побережья Оманского залива.",
     introKicker: "Конюшня",
     introTitle: "Действующая конюшня в сердце Кидфы.",
     introBody:
-      "Al Namoos содержит небольшой табун арабских лошадей на тихом восточном побережье Фуджейры, где горы Хаджар спускаются к морю. Каждая программа проходит с гидом, в спокойном темпе — небольшие группы, терпеливые лошади и проводники, знающие каждую тропу.",
-    introStats: ["7 программ", "Любой уровень", "Всегда с гидом"],
+      "Al Namoos содержит небольшой табун лошадей на тихом восточном побережье Фуджейры, между пальмовыми рощами и морем. Каждая программа проходит с гидом, в спокойном темпе — небольшие группы, терпеливые лошади и проводники, знающие каждую тропу.",
+    introStats: ["4 программы", "Любой уровень", "Всегда с гидом"],
     toursTitle: "Наши программы",
     toursSub: "С гидом · любой уровень",
     highlightsLabel: "Что входит",
@@ -334,13 +266,10 @@ const copy = {
     expPlaceholder: "Выберите программу",
     slotPlaceholder: "Выберите время",
     bookingExperiences: [
+      "Прогулка по пальмовым рощам и наследию Кидфы (1 час)",
       "Прогулка по побережью (1 час)",
-      "Прогулка по ферме и оазису (1 час)",
-      "Семейный опыт с лошадьми (1 - 1,5 часа)",
-      "Плавание с лошадьми (1,5 часа)",
-      "Верховая прогулка и треккинг (2 часа)",
-      "Комбинированный тур - побережье, ферма и природа (2 часа)",
-      "VIP: наследие, закат и эмиратский ужин (3,5 - 4 часа)",
+      "Прогулка по побережью и вход в мелководье (1,5 часа)",
+      "Фотосессия в золотой час (2,5 часа)",
     ],
     timeSlots: [
       "07:00 AM - 08:00 AM (Ранняя тишина утра)",
@@ -372,12 +301,10 @@ const copy = {
     cancellationTerms: [
       "Утренние программы с 7:00 до 10:30 необходимо отменить не позднее 20:30 дня, предшествующего дате программы.",
       "Дневные программы с 16:30 до 18:30 необходимо отменить не позднее 20:30 дня, предшествующего дате программы.",
-      "VIP-программу «Наследие, закат и эмиратский ужин» необходимо отменить не менее чем за 24 часа до начала тура.",
       "При отмене позже указанных сроков, а также при неявке взимается 100% стоимости программы.",
     ],
     terms: [
       "Лошади: одна лошадь на одного участника во всех индивидуальных программах верховой езды.",
-      "Обратите внимание: лошади арабской породы не входят в распределение лошадей для верховой езды и не предоставляются гостям.",
       "Возраст: программы у моря и на природе доступны гостям от 7 лет. Дети 4–11 лет могут кататься в манеже под присмотром инструктора.",
       "Вес: максимум 90 кг на всадника, включая снаряжение.",
       "Безопасность: все программы проходят под наблюдением профессионального инструктора, с инструктажем и защитным шлемом.",
@@ -386,76 +313,58 @@ const copy = {
       "Дети: лошадь подбирается по возрасту, росту и опыту ребёнка.",
       "Общение с лошадьми: только по указаниям и рекомендациям команды.",
       "Присутствие родителей: родитель или опекун должен присутствовать на детских активностях.",
-      "Погода и море: все маршруты и купание с лошадьми зависят от погоды, волн и приливов. Ради безопасности гостей и лошадей гид может скорректировать программу.",
+      "Погода и море: все маршруты и морские программы зависят от погоды, волн и приливов. Ради безопасности гостей и лошадей гид может скорректировать программу.",
       "Минимальное бронирование: 2 гостя.",
     ],
     tours: [
       {
-        image: coastalAsset.url,
-        tag: "Побережье",
+        images: [IMG.palmHeritage],
+        tag: "НАСЛЕДИЕ И ПРИРОДА",
+        title: "Прогулка по пальмовым рощам и наследию Кидфы",
+        subtitle: "Пальмовые рощи и старинные каменные стены",
+        duration: "1 час",
+        intro:
+          "Прогулка верхом по тихим тропинкам пальмовых рощ под ритмичный стук копыт мимо старинных каменных стен крепости и местных исторических достопримечательностей — с остановками для фото по желанию.",
+        highlights: [
+          "Прогулка верхом по тропам пальмовых рощ",
+          "Старинные каменные стены крепости и памятники наследия",
+          "Остановки для фото по желанию",
+          "Лошадь и всё необходимое снаряжение",
+          "Профессиональный инструктор",
+          "Инструктаж по безопасности и защитный шлем",
+          "Бутилированная вода",
+        ],
+        key: ["Одна лошадь на гостя", "Минимальное бронирование — 2 гостя"],
+      },
+      {
+        images: [IMG.coastal],
+        tag: "РАССЛАБЛЯЮЩАЯ",
         title: "Прогулка по побережью",
-        subtitle: "Спокойная конная прогулка вдоль моря",
+        subtitle: "Вдоль открытого берега Кидфы",
         duration: "1 час",
         intro:
-          "Живописная конная прогулка вдоль побережья Кидфы, где морской бриз и шум волн сопровождают вас всю дорогу. Спокойный темп позволяет насладиться природой Фуджейры и создать незабываемые моменты у моря.",
+          "Живописная и спокойная прогулка верхом вдоль открытого песчаного берега Кидфы — подходит как для начинающих, так и для опытных всадников.",
         highlights: [
-          "Прогулка верхом вдоль побережья",
+          "Прогулка верхом вдоль песчаного берега",
+          "Подходит для начинающих и опытных всадников",
           "Лошадь и всё необходимое снаряжение",
           "Профессиональный инструктор",
           "Инструктаж по безопасности и защитный шлем",
-          "Полное сопровождение на протяжении прогулки",
           "Бутилированная вода и возможности для фото",
         ],
         key: ["Одна лошадь на гостя", "Минимальное бронирование — 2 гостя"],
       },
       {
-        image: farmOasisAsset.url,
-        tag: "Ферма и оазис",
-        title: "Прогулка по ферме и оазису",
-        subtitle: "Путешествие по зелени Фуджейры",
-        duration: "1 час",
-        intro:
-          "Откройте другую сторону Фуджейры — спокойная конная прогулка по ферме. В окружении зелени, финиковых пальм и природных пейзажей насладитесь тишиной и сельской красотой региона.",
-        highlights: [
-          "Прогулка верхом по ферме и зелёному оазису",
-          "Лошадь и всё необходимое снаряжение",
-          "Профессиональный инструктор",
-          "Инструктаж по безопасности и защитный шлем",
-          "Полное сопровождение на протяжении прогулки",
-          "Бутилированная вода и возможности для фото",
-        ],
-        key: ["Одна лошадь на гостя", "Минимальное бронирование — 2 гостя"],
-      },
-      {
-        image: familyExpAsset.url,
-        tag: "Семейный",
-        title: "Семейная программа с лошадьми",
-        subtitle: "Особое знакомство с миром лошадей",
-        duration: "1–1,5 часа",
-        intro:
-          "Запоминающаяся семейная программа, знакомящая детей и родителей с миром лошадей. Узнайте об их характере и поведении, основах ухода и проведите время вместе в спокойной и дружелюбной атмосфере.",
-        highlights: [
-          "Знакомство с лошадьми",
-          "Общение с лошадьми под присмотром",
-          "Основы ухода за лошадьми",
-          "Катание ребёнка в манеже под присмотром инструктора",
-          "Инструктаж по безопасности и защитный шлем",
-          "Возможности для фото",
-          "Дополнительный ребёнок — по предварительному запросу",
-        ],
-        key: ["Семья: 2 взрослых + 1 ребёнок"],
-      },
-      {
-        image: swimmingAsset.url,
-        tag: "Море",
-        title: "Купание с лошадьми",
-        subtitle: "Когда прогулка встречает море",
+        images: [IMG.seaDip],
+        tag: "ФИРМЕННАЯ",
+        title: "Прогулка по побережью и вход в мелководье",
+        subtitle: "Верхом по морской воде",
         duration: "1,5 часа",
         intro:
-          "Продолжите прогулку по побережью и испытайте нечто особенное — вход в море вместе с лошадью. Прогулка вдоль берега плавно переходит в освежающее купание с лошадьми под профессиональным наблюдением нашей команды.",
+          "Прогулка вдоль побережья Кидфы и вход в мелкие кристально чистые воды Оманского залива — незабываемая прогулка верхом по морской воде.",
         highlights: [
-          "Прогулка верхом вдоль побережья",
-          "Купание с лошадьми в море",
+          "Прогулка верхом вдоль побережья Кидфы",
+          "Прогулка верхом по мелководью",
           "Лошадь и всё необходимое снаряжение",
           "Профессиональный инструктор",
           "Инструктаж по безопасности и защитный шлем",
@@ -470,66 +379,23 @@ const copy = {
         ],
       },
       {
-        image: trekkingAsset.url,
-        tag: "Горы",
-        title: "Конная прогулка и треккинг",
-        subtitle: "От седла к горам Хаджар",
-        duration: "2 часа",
+        images: [IMG.photoshootPortrait, IMG.seaDip],
+        tag: "ФОТОСЕССИЯ",
+        title: "Фотосессия в золотой час",
+        subtitle: "Частная съёмка на рассвете или закате",
+        duration: "2,5 часа",
         intro:
-          "Сочетание верховой езды и живописного похода по горным пейзажам Фуджейры. Программа начинается с прогулки верхом, а затем продолжается пешком рядом с лошадью к живописной смотровой площадке в горах.",
+          "Продолжительная частная фотосессия на природе с нашими лошадьми на фоне впечатляющих старинных каменных стен, пальмовых рощ и в мелкой прибрежной воде на рассвете или закате — достаточно времени для нескольких живописных локаций.",
         highlights: [
-          "Живописная прогулка верхом",
-          "Горный маршрут",
-          "Пеший участок рядом с лошадью",
-          "Лошадь и всё необходимое снаряжение",
-          "Профессиональный инструктор",
+          "Частная фотосессия с нашими лошадьми на природе",
+          "Старинные каменные стены и пальмовые рощи",
+          "Мелкая прибрежная вода на рассвете или закате",
+          "Профессиональный гид и коновод",
           "Инструктаж по безопасности и защитный шлем",
-          "Бутилированная вода и возможности для фото",
-        ],
-        key: ["Одна лошадь на гостя", "Минимальное бронирование — 2 гостя"],
-      },
-      {
-        image: combinedAsset.url,
-        tag: "Комбинированный",
-        title: "Полный комбинированный тур",
-        subtitle: "Побережье • Ферма • Природа",
-        duration: "2 часа",
-        intro:
-          "Откройте сразу несколько сторон Фуджейры в одной программе. Это разнообразное конное путешествие сочетает красоту побережья со спокойной атмосферой действующей фермы и зелёного оазиса.",
-        highlights: [
-          "Конная программа с гидом",
-          "Прогулка вдоль побережья",
-          "Ферма и зелёный оазис",
-          "Лошадь и всё необходимое снаряжение",
-          "Профессиональный инструктор",
-          "Инструктаж по безопасности и защитный шлем",
-          "Бутилированная вода и возможности для фото",
-        ],
-        key: ["Одна лошадь на гостя", "Минимальное бронирование — 2 гостя"],
-      },
-      {
-        image: vipAsset.url,
-        tag: "VIP",
-        title: "VIP: наследие, закат и эмиратский ужин",
-        subtitle: "Эксклюзивный вечер в Фуджейре",
-        duration: "3,5–4 часа",
-        intro:
-          "Почувствуйте атмосферу Фуджейры на закате — эксклюзивная программа, объединяющая природу, культуру и традиционное эмиратское гостеприимство. Премиальная прогулка верхом вдоль побережья на закате, купание с лошадьми и ужин в частном VIP-маджлисе.",
-        highlights: [
-          "Частный трансфер из выбранных отелей Диббы, Хор-Факкана и Фуджейры",
-          "Прогулка верхом вдоль побережья на закате",
-          "Купание с лошадьми в Аравийском море",
-          "Традиционное эмиратское гостеприимство в VIP-маджлисе",
-          "Свежий напиток из каркаде, арабский кофе и финики",
-          "Аутентичный эмиратский ужин",
-          "Профессиональный гид и инструктор",
-          "Лошадь и снаряжение, включая защитный шлем",
-          "Помощь с фото- и видеосъёмкой",
-          "Бутилированная питьевая вода",
+          "Бутилированная вода",
         ],
         key: [
-          "Одна лошадь на гостя",
-          "Минимальное бронирование — 2 гостя",
+          "Частная сессия",
           "Одежда может намокнуть — возьмите сменную одежду и полотенце",
         ],
       },
@@ -537,7 +403,7 @@ const copy = {
     info: [
       {
         title: "Где",
-        body: "Кидфа, Фуджейра — на восточном побережье ОАЭ, между горами и морем.",
+        body: "Кидфа, Фуджейра — на восточном побережье ОАЭ, у Оманского залива.",
       },
       {
         title: "Когда",
@@ -572,11 +438,6 @@ function Index() {
 
   const setB = (key: keyof typeof booking, value: string) =>
     setBooking((b) => ({ ...b, [key]: value }));
-
-  const aspect: Record<string, string> = {
-    [combinedAsset.url]: "wide",
-    [vipAsset.url]: "square",
-  };
 
   const openWhatsApp = () => {
     const lines = [
@@ -707,7 +568,7 @@ function Index() {
       <section className="relative overflow-hidden">
         <img
           src={heroAsset.url}
-          alt="An Arabian horse and rider on the Qidfa beach at sunset"
+          alt="A horse and rider on the Qidfa beach at sunset"
           className="h-[78vh] min-h-[520px] w-full animate-[drift_20s_ease-in-out_infinite] object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-forest-deep/80 via-forest-deep/20 to-transparent" />
@@ -778,35 +639,30 @@ function Index() {
               key={tour.title}
               className="grid overflow-hidden rounded-3xl bg-card ring-1 ring-border md:grid-cols-2"
             >
-              {tour.image === combinedAsset.url ? (
+              {tour.images.length > 1 ? (
                 <div
-                  className={`grid self-center overflow-hidden ${
+                  className={`grid h-64 grid-cols-2 gap-1 overflow-hidden md:h-full ${
                     idx % 2 === 1 ? "md:order-last" : ""
                   }`}
                 >
-                  <img
-                    src={tour.image}
-                    alt={`${tour.title} — coast and nature`}
-                    loading="lazy"
-                    className="aspect-[16/9] w-full object-cover"
-                  />
-                  <img
-                    src={combinedFarmRiderAsset.url}
-                    alt={`${tour.title} — farm and oasis ride`}
-                    loading="lazy"
-                    className="aspect-[16/9] w-full object-cover object-[center_38%]"
-                  />
+                  {tour.images.map((src, i) => (
+                    <img
+                      key={src}
+                      src={src}
+                      alt={`${tour.title} — photo ${i + 1}`}
+                      loading="lazy"
+                      className="h-full w-full object-cover"
+                    />
+                  ))}
                 </div>
               ) : (
                 <img
-                  src={tour.image}
+                  src={tour.images[0]}
                   alt={tour.title}
                   loading="lazy"
-                  className={`h-64 w-full object-cover md:self-center ${
-                    aspect[tour.image] === "square"
-                      ? "md:aspect-square md:h-auto"
-                      : "md:h-full"
-                  } ${idx % 2 === 1 ? "md:order-last" : ""}`}
+                  className={`h-64 w-full object-cover md:h-full ${
+                    idx % 2 === 1 ? "md:order-last" : ""
+                  }`}
                 />
               )}
               <div className="p-7 md:p-10">

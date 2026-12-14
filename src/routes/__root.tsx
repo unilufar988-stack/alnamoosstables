@@ -82,14 +82,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Guided horse experiences on Fujairah's east coast — beach rides, the Qidfa Farm & Heritage tour, and hiking with horses.",
+          "Guided horse experiences on Fujairah's east coast — the Qidfa Palm & Heritage Ride, coastal rides, a shallow sea dip on horseback and golden hour photoshoots.",
       },
       { name: "author", content: "Al Namoos Stables" },
       { property: "og:title", content: "Al Namoos Stables | Horse Rides in Qidfa, Fujairah" },
       {
         property: "og:description",
         content:
-          "Guided horse experiences on Fujairah's east coast — beach rides, farm & heritage tours, and hiking with horses.",
+          "Guided horse experiences on Fujairah's east coast — palm & heritage rides, coastal rides, shallow sea dips and golden hour photoshoots.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
